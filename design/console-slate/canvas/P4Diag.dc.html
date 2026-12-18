@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova OS, etapa 2: diagnóstico</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#131726}
+a{color:#E2E8F0;text-decoration:none}a:hover{color:#F8FAFC}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#94A3B8}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex-shrink:0}
+.fade-r{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
+@media (prefers-reduced-motion: no-preference){
+a,button{transition:transform .12s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+a:active,button:active{transform:scale(.97)}
+.grow{transform-origin:left center;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.grow2{animation-delay:.1s}.grow3{animation-delay:.2s}
+.rise{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:translateY(-8px);opacity:0}}
+.dash{animation:dash .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dash{from{transform:scaleX(0);opacity:0}}
+.pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 6px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.slide{transition:left .2s cubic-bezier(.2,.8,.2,1)}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #10B981;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; min-width: 360px; height: 100vh; min-height: 620px; margin: 0 auto; box-sizing: border-box; background: #131726; color: #E2E8F0; font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.4; position: relative; overflow: hidden">
+<div style="padding: 8px 16px 0 4px; display: flex; align-items: center">
+  <a href="P4Step1.dc.html" aria-label="Voltar para a etapa anterior" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m15 18-6-6 6-6"></path></svg></a>
+  <div style="font-weight: 800; font-size: 18px">Nova OS <span style="color: #94A3B8; font-weight: 600; font-variant-numeric: tabular-nums">0207</span></div>
+  <button aria-label="Editar o número da OS" style="width: 48px; height: 48px; border: 0; background: transparent; color: #94A3B8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg></button>
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #94A3B8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Salvo agora</div>
+</div>
+<div style="padding: 2px 16px 0">
+  <div role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="2" aria-label="Progresso da Nova OS" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span class="grow" style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: transparent"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: transparent"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: transparent"></span></span></div>
+  <div style="margin-top: 6px; font-size: 14px; color: #94A3B8">Etapa 2 de 5 · <span style="color: #E2E8F0; font-weight: 700">Diagnóstico</span></div>
+</div><main class="scroll" style="position: absolute; top: 96px; left: 0; right: 0; bottom: 87px; overflow-y: auto; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden">
+    <span style="width: 3px; flex: none; margin: 12px 0 12px 12px; border-radius: 3px; background: {{ bar }}"></span>
+    <div style="flex: 1; padding: 12px 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+        <div style="font-weight: 800; font-size: 17px">Hyster H50FT</div>
+        <span style="font-size: 14px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; {{ chip }}">{{ chipText }}</span>
+      </div>
+      <div style="font-size: 14px; color: #94A3B8">Distribuidora Litoral Alimentos</div>
+      <div style="margin-top: 4px; font-size: 14px; color: #CBD5E1; font-variant-numeric: tabular-nums">Série H177B23411P · 8.742,5 h</div>
+    </div>
+  </div>
+
+  <section>
+    <h2 style="margin: 0; font-size: 14px; font-weight: 700; color: #94A3B8; margin-bottom: 8px">Tipo de atendimento</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button aria-pressed="{{ pPrev }}" onClick="{{ kPrev }}" style="height: 64px; border-radius: 12px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; {{ sPrev }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>Preventiva</button><button aria-pressed="{{ pCorr }}" onClick="{{ kCorr }}" style="height: 64px; border-radius: 12px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; {{ sCorr }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>Corretiva</button><button aria-pressed="{{ pInsp }}" onClick="{{ kInsp }}" style="height: 64px; border-radius: 12px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; {{ sInsp }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>Inspeção</button><button aria-pressed="{{ pGar }}" onClick="{{ kGar }}" style="height: 64px; border-radius: 12px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; {{ sGar }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Garantia</button></div>
+  </section>
+
+  <section>
+    <label for="s2-desc" style="display: block; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #94A3B8">Descrição do problema</label>
+    <textarea id="s2-desc" rows="3" style="box-sizing: border-box; width: 100%; resize: none; background: #171B2E; color: #E2E8F0; border: 1px solid #262D47; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.45">Empilhadeira perdendo força na subida da torre e vazamento de óleo no cilindro de elevação.</textarea>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 700; color: #94A3B8">Situação do equipamento</h2>
+    <sc-for list="{{ flags }}" as="f" hint-placeholder-count="3">
+      <div style="display: flex; background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden">
+        <span style="width: 3px; flex: none; margin: 12px 0 12px 12px; border-radius: 3px; background: {{ f.rail }}"></span>
+        <div style="flex: 1; padding: 12px 12px 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <div>
+            <div style="font-weight: 700">{{ f.q }}</div>
+            <sc-if value="{{ f.pending }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; color: #94A3B8">Responda para finalizar</div></sc-if>
+          </div>
+          <div role="group" aria-label="{{ f.q }}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #171B2E; border-radius: 12px; padding: 3px">
+            <button aria-pressed="{{ f.yp }}" onClick="{{ f.yes }}" style="height: 48px; border: 0; border-radius: 10px; font-weight: 700; font-size: 16px; {{ f.ys }}">Sim</button>
+            <button aria-pressed="{{ f.np }}" onClick="{{ f.no }}" style="height: 48px; border: 0; border-radius: 10px; font-weight: 700; font-size: 16px; {{ f.ns }}">Não</button>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+</main>
+<footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 18px; background: #131726; border-top: 1px solid #262D47; display: flex; gap: 8px">
+  <a href="P4Step1.dc.html" style="height: 56px; padding: 0 20px; display: flex; align-items: center; color: #CBD5E1; font-weight: 700">Voltar</a>
+  <a href="P4Step3.dc.html" style="flex: 1; height: 56px; border: 0; border-radius: 14px; background: #10B981; color: #052E22; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">Salvar e continuar</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const t = s.t || 'Corretiva';
+  const a = Object.assign({ p: true, d: false, n: null }, s.a || {});
+  const set = (k, v) => () => this.setState({ a: Object.assign({}, a, { [k]: v }) });
+  const RED = '#EF4444', AMB = '#F59E0B', GRN = '#10B981', IDLE = '#3A4363';
+  const out = {};
+  [['Prev', 'Preventiva'], ['Corr', 'Corretiva'], ['Insp', 'Inspeção'], ['Gar', 'Garantia']].forEach(([k, l]) => {
+    const on = l === t;
+    out['s' + k] = on ? 'background: rgba(16,185,129,0.12); color: #6EE7B7; border: 1px solid #10B981;' : 'background: #1E2438; color: #CBD5E1; border: 1px solid transparent;';
+    out['p' + k] = String(on);
+    out['k' + k] = () => this.setState({ t: l });
+  });
+  const status = a.p === true ? ['Parada', RED, 'color: #FCA5A5; background: rgba(239,68,68,0.12);']
+    : a.n === true ? ['Preventiva', AMB, 'color: #FCD34D; background: rgba(245,158,11,0.12);']
+    : ['Disponível', GRN, 'color: #6EE7B7; background: rgba(16,185,129,0.12);'];
+  out.chipText = status[0]; out.bar = status[1]; out.chip = status[2];
+  const onCss = 'background: #2B3352; color: #F8FAFC;';
+  const offCss = 'background: transparent; color: #94A3B8;';
+  out.flags = [['p', 'Equipamento parado?', RED], ['d', 'Equipamento disponível?', GRN], ['n', 'Necessita manutenção preventiva?', AMB]].map(([k, q, c]) => ({
+    q, pending: a[k] === null, rail: a[k] === true ? c : IDLE,
+    yp: String(a[k] === true), np: String(a[k] === false),
+    ys: a[k] === true ? (k === 'p' ? 'background: rgba(239,68,68,0.16); color: #FCA5A5;' : onCss) : offCss,
+    ns: a[k] === false ? onCss : offCss,
+    yes: set(k, true), no: set(k, false)
+  }));
+  return out;
+}
+}
+</script>
+</body>
+</html>

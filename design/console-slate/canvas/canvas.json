@@ -1,0 +1,289 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T12:00:00Z"
+ },
+ "title": "Triunfo OS — telas (Console Slate)",
+ "launch": {
+  "view": "canvas",
+  "page": "telas"
+ },
+ "pages": [
+  {
+   "id": "telas",
+   "name": "Telas (Console Slate)"
+  },
+  {
+   "id": "arquivo",
+   "name": "Arquivo: propostas 1, 2, 3 e 5"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1. Minimalista Precisão: Home",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P1Diag.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1. Minimalista Precisão: Nova OS",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P2Home.dc.html": {
+   "x": 1060,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2. Bento nativo: Home",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P2Diag.dc.html": {
+   "x": 1530,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2. Bento nativo: Nova OS",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P3Home.dc.html": {
+   "x": 2120,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3. Instrumento de campo: Home",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P3Diag.dc.html": {
+   "x": 2590,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3. Instrumento de campo: Nova OS",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P4Home.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Início",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Diag.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova OS · 2. Diagnóstico",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P5Home.dc.html": {
+   "x": 4240,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5. Documento contínuo: Home",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P5Diag.dc.html": {
+   "x": 4710,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5. Documento contínuo: Nova OS",
+   "is_interactive": true,
+   "page": "arquivo"
+  },
+  "P4Step1.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova OS · 1. Cliente e máquina",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Step3.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova OS · 3. Serviço e peças",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Step4.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova OS · 4. Deslocamento e horas",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Step5.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Nova OS · 5. Revisão e assinaturas",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Sign.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Assinatura",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Pdf.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Preview do PDF",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4PdfA4.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 794,
+   "h": 1123,
+   "title": "PDF A4 (folha)",
+   "paper": "a4",
+   "page": "telas"
+  },
+  "P4OSList.dc.html": {
+   "x": 4634,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Lista de OS",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Radar.dc.html": {
+   "x": 5104,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Radar",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Clients.dc.html": {
+   "x": 5574,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Clientes",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Client.dc.html": {
+   "x": 6044,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Cliente",
+   "is_interactive": true,
+   "page": "telas"
+  },
+  "P4Machine.dc.html": {
+   "x": 6514,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Máquina",
+   "is_interactive": true,
+   "page": "telas"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "P1Diag.dc.html",
+  "P2Home.dc.html",
+  "P2Diag.dc.html",
+  "P3Home.dc.html",
+  "P3Diag.dc.html",
+  "P5Home.dc.html",
+  "P5Diag.dc.html",
+  "P4Home.dc.html",
+  "P4Step1.dc.html",
+  "P4Diag.dc.html",
+  "P4Step3.dc.html",
+  "P4Step4.dc.html",
+  "P4Step5.dc.html",
+  "P4Sign.dc.html",
+  "P4Pdf.dc.html",
+  "P4PdfA4.dc.html",
+  "P4OSList.dc.html",
+  "P4Radar.dc.html",
+  "P4Clients.dc.html",
+  "P4Client.dc.html",
+  "P4Machine.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "1. Minimalista Precisão",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "arquivo"
+  },
+  "t2": {
+   "x": 1060,
+   "y": -300,
+   "text": "2. Bento nativo",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "arquivo"
+  },
+  "t3": {
+   "x": 2120,
+   "y": -300,
+   "text": "3. Instrumento de campo",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "arquivo"
+  },
+  "t5": {
+   "x": 4240,
+   "y": -300,
+   "text": "5. Documento contínuo",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "arquivo"
+  },
+  "flow": {
+   "x": 0,
+   "y": -300,
+   "text": "Console Slate — telas do app, em ordem de fluxo",
+   "kind": "title1",
+   "maxW": 6904,
+   "page": "telas"
+  }
+ },
+ "designSystems": []
+}

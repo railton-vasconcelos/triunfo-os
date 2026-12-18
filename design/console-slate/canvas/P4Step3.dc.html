@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova OS, etapa 3: serviço e peças</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#131726}
+a{color:#E2E8F0;text-decoration:none}a:hover{color:#F8FAFC}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#94A3B8}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex-shrink:0}
+.fade-r{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
+@media (prefers-reduced-motion: no-preference){
+a,button{transition:transform .12s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+a:active,button:active{transform:scale(.97)}
+.grow{transform-origin:left center;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.grow2{animation-delay:.1s}.grow3{animation-delay:.2s}
+.rise{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:translateY(-8px);opacity:0}}
+.dash{animation:dash .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dash{from{transform:scaleX(0);opacity:0}}
+.pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 6px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.slide{transition:left .2s cubic-bezier(.2,.8,.2,1)}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #10B981;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; min-width: 360px; height: 100vh; min-height: 620px; margin: 0 auto; box-sizing: border-box; background: #131726; color: #E2E8F0; font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.4; position: relative; overflow: hidden">
+<div style="padding: 8px 16px 0 4px; display: flex; align-items: center">
+  <a href="P4Diag.dc.html" aria-label="Voltar para a etapa anterior" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m15 18-6-6 6-6"></path></svg></a>
+  <div style="font-weight: 800; font-size: 18px">Nova OS <span style="color: #94A3B8; font-weight: 600; font-variant-numeric: tabular-nums">0207</span></div>
+  <button aria-label="Editar o número da OS" style="width: 48px; height: 48px; border: 0; background: transparent; color: #94A3B8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg></button>
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #94A3B8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Salvo agora</div>
+</div>
+<div style="padding: 2px 16px 0">
+  <div role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3" aria-label="Progresso da Nova OS" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span class="grow" style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: transparent"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: transparent"></span></span></div>
+  <div style="margin-top: 6px; font-size: 14px; color: #94A3B8">Etapa 3 de 5 · <span style="color: #E2E8F0; font-weight: 700">Serviço e peças</span></div>
+</div><main class="scroll" style="position: absolute; top: 96px; left: 0; right: 0; bottom: 87px; overflow-y: auto; box-sizing: border-box; padding: 8px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+  <section>
+    <label for="s3-serv" style="display: block; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #94A3B8">Serviços executados</label>
+    <textarea id="s3-serv" rows="4" style="box-sizing: border-box; width: 100%; resize: none; background: #171B2E; color: #E2E8F0; border: 1px solid #262D47; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.45">Troca do reparo do cilindro de elevação, completado óleo hidráulico ISO 68 (8 L), regulada a válvula de alívio, teste com carga de 2.000 kg sem vazamento.</textarea>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 800">Peças para a próxima manutenção</h2>
+      <span style="font-size: 14px; color: #94A3B8; font-variant-numeric: tabular-nums">{{ count }}</span>
+    </div>
+    <div>
+      <label for="s3-mot" style="display: block; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #94A3B8">Motivo da troca</label>
+      <textarea id="s3-mot" rows="2" style="box-sizing: border-box; width: 100%; resize: none; background: #171B2E; color: #E2E8F0; border: 1px solid #262D47; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.45">Retentores ressecados e correntes de elevação com alongamento acima do limite.</textarea>
+    </div>
+
+    <sc-for list="{{ parts }}" as="p" hint-placeholder-count="4">
+      <div style="background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; padding: 4px 4px 12px 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: flex-start; gap: 4px">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <input aria-label="Descrição da peça" placeholder="Descrição da peça" value="{{ p.d }}" onChange="{{ p.setD }}" style="height: 44px; background: transparent; border: 0; border-bottom: 1px solid #262D47; color: #F8FAFC; font-size: 16px; font-weight: 700; padding: 0">
+          </div>
+          <button aria-label="{{ p.delLabel }}" onClick="{{ p.del }}" style="width: 48px; height: 48px; border: 0; background: transparent; color: #94A3B8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg></button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; padding-right: 10px">
+          <input aria-label="Código ou número da peça" placeholder="Código/Número" value="{{ p.c }}" onChange="{{ p.setC }}" style="flex: 1; min-width: 0; height: 44px; background: transparent; border: 0; border-bottom: 1px solid #262D47; color: #CBD5E1; font-size: 15px; padding: 0; font-variant-numeric: tabular-nums">
+          <div role="group" aria-label="Quantidade" style="display: flex; align-items: center; background: #171B2E; border-radius: 10px; padding: 2px">
+            <button aria-label="Diminuir quantidade" onClick="{{ p.minus }}" style="width: 48px; height: 48px; border: 0; border-radius: 8px; background: transparent; color: #CBD5E1; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14"></path></svg></button>
+            <span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums">{{ p.q }}</span>
+            <button aria-label="Aumentar quantidade" onClick="{{ p.plus }}" style="width: 48px; height: 48px; border: 0; border-radius: 8px; background: transparent; color: #CBD5E1; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+          </div>
+        </div>
+        <div role="group" aria-label="Classificação" style="margin-right: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #171B2E; border-radius: 10px; padding: 3px">
+          <sc-for list="{{ p.kinds }}" as="k" hint-placeholder-count="3">
+            <button aria-pressed="{{ k.pressed }}" onClick="{{ k.pick }}" style="height: 48px; border: 0; border-radius: 8px; font-weight: 700; font-size: 15px; {{ k.css }}">{{ k.k }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+
+    <button onClick="{{ add }}" style="height: 56px; border: 1px dashed #3A4363; border-radius: 12px; background: transparent; color: #6EE7B7; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>Adicionar peça</button>
+  </section>
+</main>
+<footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 18px; background: #131726; border-top: 1px solid #262D47; display: flex; gap: 8px">
+  <a href="P4Diag.dc.html" style="height: 56px; padding: 0 20px; display: flex; align-items: center; color: #CBD5E1; font-weight: 700">Voltar</a>
+  <a href="P4Step4.dc.html" style="flex: 1; height: 56px; border: 0; border-radius: 14px; background: #10B981; color: #052E22; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px">Salvar e continuar</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const s = this.state || {};
+  const parts = s.parts || [
+    { d: 'Corrente de elevação da torre', c: 'LH1234', q: 2, k: 'Desgaste' },
+    { d: 'Filtro de óleo hidráulico', c: '1375321', q: 1, k: 'Desgaste' },
+    { d: 'Pneu dianteiro maciço 6.50-10', c: 'PM-650-10', q: 2, k: 'Mau uso' },
+    { d: 'Sensor de pressão do óleo do motor', c: '2046915', q: 1, k: 'Defeito' }
+  ];
+  const upd = (i, patch) => this.setState({ parts: parts.map((p, j) => (j === i ? Object.assign({}, p, patch) : p)) });
+  const on = 'background: #2B3352; color: #F8FAFC;';
+  const off = 'background: transparent; color: #94A3B8;';
+  return {
+    count: parts.length === 1 ? '1 peça' : parts.length + ' peças',
+    parts: parts.map((p, i) => ({
+      d: p.d, c: p.c, q: p.q,
+      delLabel: 'Remover ' + (p.d || 'peça'),
+      setD: (e) => upd(i, { d: e.target.value }),
+      setC: (e) => upd(i, { c: e.target.value }),
+      minus: () => upd(i, { q: Math.max(1, p.q - 1) }),
+      plus: () => upd(i, { q: p.q + 1 }),
+      del: () => this.setState({ parts: parts.filter((_, j) => j !== i) }),
+      kinds: ['Desgaste', 'Defeito', 'Mau uso'].map((k) => ({ k, css: k === p.k ? on : off, pressed: String(k === p.k), pick: () => upd(i, { k }) }))
+    })),
+    add: () => this.setState({ parts: parts.concat([{ d: '', c: '', q: 1, k: '' }]) })
+  };
+}
+}
+</script>
+</body>
+</html>

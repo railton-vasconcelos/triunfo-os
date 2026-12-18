@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Proposta 5, Documento contínuo: Nova OS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Geist:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#ECEAE6;text-decoration:none}a:hover{color:#FAF8F5}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid #FB923C;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #161615; color: #ECEAE6; font-family: 'Geist', sans-serif; font-size: 15px; line-height: 1.5; position: relative; overflow: hidden">
+
+  <div style="height: 48px; padding: 0 20px 0 8px; display: flex; align-items: center; gap: 4px; font-size: 14px; color: #9B9893">
+    <a href="P5Home.dc.html" aria-label="Voltar para a Central de OS" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: #ECEAE6">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+    </a>
+    <span style="flex: 1">Ordens de serviço / 0207</span>
+    <span>Salvo</span>
+  </div>
+
+  <div style="padding: 10px 20px 0">
+    <h1 style="margin: 0; font-family: 'Newsreader', serif; font-weight: 600; font-size: 34px; line-height: 1.1">OS 0207</h1>
+    <div style="margin-top: 4px; font-size: 14px; color: #9B9893">Relatório de visita técnica, 17 dez 2026</div>
+  </div>
+
+  <dl style="margin: 16px 20px 0; font-size: 14px">
+    <div style="min-height: 36px; display: flex; align-items: center">
+      <dt style="width: 108px; color: #9B9893">Cliente</dt><dd style="margin: 0; flex: 1">Distribuidora Litoral Alimentos</dd>
+    </div>
+    <div style="min-height: 36px; display: flex; align-items: center">
+      <dt style="width: 108px; color: #9B9893">Equipamento</dt><dd style="margin: 0; flex: 1">Hyster H50FT, série H177B23411P</dd>
+    </div>
+    <div style="display: flex; align-items: flex-start; padding-top: 6px">
+      <dt style="width: 108px; color: #9B9893; padding-top: 6px">Tipo</dt>
+      <dd role="group" aria-label="Tipo de atendimento" style="margin: 0; flex: 1; display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{ types }}" as="t" hint-placeholder-count="4">
+          <button aria-pressed="{{ t.pressed }}" onClick="{{ t.pick }}" style="height: 34px; padding: 0 12px; border-radius: 6px; font-size: 14px; {{ t.css }}">{{ t.l }}</button>
+        </sc-for>
+      </dd>
+    </div>
+  </dl>
+
+  <div style="margin: 18px 20px 0; border-top: 1px solid #262523">
+    <button aria-expanded="{{ open }}" onClick="{{ toggle }}" style="width: 100%; height: 48px; display: flex; align-items: center; gap: 8px; text-align: left">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9B9893" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="{{ caret }}"><path d="m9 18 6-6-6-6"></path></svg>
+      <span style="flex: 1; font-family: 'Newsreader', serif; font-weight: 600; font-size: 21px">Diagnóstico</span>
+      <span style="font-size: 13px; color: #FDBA8C">1 pendente</span>
+    </button>
+    <sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+      <div style="padding: 0 0 8px 24px">
+        <label for="p5-desc" style="font-size: 13px; color: #9B9893">Descrição do problema</label>
+        <textarea id="p5-desc" rows="3" style="display: block; box-sizing: border-box; width: 100%; resize: none; background: transparent; color: #ECEAE6; border: 0; padding: 2px 0 0; font: inherit; font-size: 15px; line-height: 1.5">Empilhadeira perdendo força na subida da torre e vazamento de óleo no cilindro de elevação.</textarea>
+        <sc-for list="{{ flags }}" as="f" hint-placeholder-count="3">
+          <div style="min-height: 48px; padding: 4px 0; display: flex; align-items: center; gap: 8px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{ f.tick }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect width="18" height="18" x="3" y="3" rx="4"></rect><path d="{{ f.mark }}"></path></svg>
+            <span style="flex: 1">{{ f.q }}</span>
+            <button aria-pressed="{{ f.yp }}" onClick="{{ f.yes }}" style="height: 40px; padding: 0 14px; border-radius: 6px; font-size: 14px; {{ f.ys }}">Sim</button>
+            <button aria-pressed="{{ f.np }}" onClick="{{ f.no }}" style="height: 40px; padding: 0 14px; border-radius: 6px; font-size: 14px; {{ f.ns }}">Não</button>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <button aria-expanded="false" style="width: 100%; height: 46px; display: flex; align-items: center; gap: 8px; border-top: 1px solid #262523; text-align: left; color: #B8B5AF">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9B9893" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+      <span style="flex: 1; font-family: 'Newsreader', serif; font-weight: 600; font-size: 19px">Serviço e peças</span><span style="font-size: 13px; color: #9B9893">vazio</span>
+    </button>
+    <button aria-expanded="false" style="width: 100%; height: 46px; display: flex; align-items: center; gap: 8px; border-top: 1px solid #262523; text-align: left; color: #B8B5AF">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9B9893" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+      <span style="flex: 1; font-family: 'Newsreader', serif; font-weight: 600; font-size: 19px">Deslocamento e horas</span><span style="font-size: 13px; color: #9B9893">vazio</span>
+    </button>
+    <button aria-expanded="false" style="width: 100%; height: 46px; display: flex; align-items: center; gap: 8px; border-top: 1px solid #262523; text-align: left; color: #B8B5AF">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9B9893" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+      <span style="flex: 1; font-family: 'Newsreader', serif; font-weight: 600; font-size: 19px">Assinaturas</span><span style="font-size: 13px; color: #9B9893">0 de 2</span>
+    </button>
+  </div>
+
+  <footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 18px; border-top: 1px solid #262523; background: #161615; display: flex; align-items: center; gap: 12px">
+    <span style="flex: 1; font-size: 13px; color: #9B9893">Faltam 9 campos para finalizar</span>
+    <button aria-disabled="true" style="height: 48px; padding: 0 20px; border-radius: 10px; background: #262523; color: #9B9893; font-weight: 600">Finalizar OS</button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const t = s.t || 'Corretiva';
+    const open = s.closed !== true;
+    const a = Object.assign({ p: true, d: false, n: null }, s.a || {});
+    const set = (k, v) => () => this.setState({ a: Object.assign({}, a, { [k]: v }) });
+    const sel = 'background: rgba(234,88,12,0.18); color: #FDBA8C; box-shadow: inset 0 0 0 1px rgba(251,146,60,0.55);';
+    const idle = 'background: #201F1D; color: #B8B5AF; box-shadow: inset 0 0 0 1px #2E2D2A;';
+    const red = 'background: rgba(239,68,68,0.14); color: #FCA5A5; box-shadow: inset 0 0 0 1px rgba(239,68,68,0.5);';
+    const types = ['Preventiva', 'Corretiva', 'Inspeção', 'Garantia'].map((l) => ({
+      l, pressed: String(l === t), css: l === t ? sel : idle, pick: () => this.setState({ t: l })
+    }));
+    const flags = [['p', 'Equipamento parado?'], ['d', 'Equipamento disponível?'], ['n', 'Necessita preventiva?']].map(([k, q]) => {
+      const done = a[k] !== null;
+      return {
+        q, yp: String(a[k] === true), np: String(a[k] === false),
+        ys: a[k] === true ? (k === 'p' ? red : sel) : idle, ns: a[k] === false ? sel : idle,
+        tick: done ? '#FB923C' : '#5C5A56', mark: done ? 'm8 12 3 3 5-6' : '',
+        yes: set(k, true), no: set(k, false)
+      };
+    });
+    return { types, flags, open: open, caret: open ? 'transform: rotate(90deg)' : '', toggle: () => this.setState({ closed: open }) };
+  }
+}
+</script>
+</body>
+</html>

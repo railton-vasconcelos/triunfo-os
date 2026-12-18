@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova OS, etapa 5: revisão e assinaturas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#131726}
+a{color:#E2E8F0;text-decoration:none}a:hover{color:#F8FAFC}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#94A3B8}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex-shrink:0}
+.fade-r{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
+@media (prefers-reduced-motion: no-preference){
+a,button{transition:transform .12s ease,background-color .15s ease,color .15s ease,border-color .15s ease}
+a:active,button:active{transform:scale(.97)}
+.grow{transform-origin:left center;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.grow2{animation-delay:.1s}.grow3{animation-delay:.2s}
+.rise{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes rise{from{transform:translateY(-8px);opacity:0}}
+.dash{animation:dash .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dash{from{transform:scaleX(0);opacity:0}}
+.pulse{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}70%{box-shadow:0 0 0 6px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.slide{transition:left .2s cubic-bezier(.2,.8,.2,1)}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #10B981;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 100%; max-width: 480px; min-width: 360px; height: 100vh; min-height: 620px; margin: 0 auto; box-sizing: border-box; background: #131726; color: #E2E8F0; font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.4; position: relative; overflow: hidden">
+<div style="padding: 8px 16px 0 4px; display: flex; align-items: center">
+  <a href="P4Step4.dc.html" aria-label="Voltar para a etapa anterior" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m15 18-6-6 6-6"></path></svg></a>
+  <div style="font-weight: 800; font-size: 18px">Nova OS <span style="color: #94A3B8; font-weight: 600; font-variant-numeric: tabular-nums">0207</span></div>
+  <button aria-label="Editar o número da OS" style="width: 48px; height: 48px; border: 0; background: transparent; color: #94A3B8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg></button>
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #94A3B8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Salvo agora</div>
+</div>
+<div style="padding: 2px 16px 0">
+  <div role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="5" aria-label="Progresso da Nova OS" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span style="flex: 1; border-radius: 2px; background: #10B981"></span></span><span style="height: 4px; border-radius: 2px; background: #262D47; display: flex"><span class="grow" style="flex: 1; border-radius: 2px; background: #10B981"></span></span></div>
+  <div style="margin-top: 6px; font-size: 14px; color: #94A3B8">Etapa 5 de 5 · <span style="color: #E2E8F0; font-weight: 700">Revisão e assinaturas</span></div>
+</div><main class="scroll" style="position: absolute; top: 96px; left: 0; right: 0; bottom: 117px; overflow-y: auto; box-sizing: border-box; padding: 4px 16px 20px; display: flex; flex-direction: column; gap: 20px">
+  <section>
+    <h2 style="margin: 0; font-size: 14px; font-weight: 700; color: #94A3B8; margin-bottom: 8px">Resumo da OS</h2>
+    <div style="background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; padding: 0 4px 0 14px">
+      <div style="display: flex; align-items: center; gap: 8px; min-height: 60px; border-bottom: 1px solid #262D47;">
+        <div style="flex: 1; min-width: 0; padding: 8px 0"><div style="font-size: 14px; color: #94A3B8; font-weight: 700">Cliente e máquina</div><div style="font-size: 15px; color: #E2E8F0; font-variant-numeric: tabular-nums">Litoral Alimentos · Hyster H50FT</div></div>
+        <a href="P4Step1.dc.html" aria-label="Editar Cliente e máquina" style="height: 48px; padding: 0 12px; display: flex; align-items: center; color: #6EE7B7; font-weight: 700; font-size: 15px">Editar</a>
+      </div><div style="display: flex; align-items: center; gap: 8px; min-height: 60px; border-bottom: 1px solid #262D47;">
+        <div style="flex: 1; min-width: 0; padding: 8px 0"><div style="font-size: 14px; color: #94A3B8; font-weight: 700">Diagnóstico</div><div style="font-size: 15px; color: #E2E8F0; font-variant-numeric: tabular-nums">Corretiva · parada · pede preventiva</div></div>
+        <a href="P4Diag.dc.html" aria-label="Editar Diagnóstico" style="height: 48px; padding: 0 12px; display: flex; align-items: center; color: #6EE7B7; font-weight: 700; font-size: 15px">Editar</a>
+      </div><div style="display: flex; align-items: center; gap: 8px; min-height: 60px; border-bottom: 1px solid #262D47;">
+        <div style="flex: 1; min-width: 0; padding: 8px 0"><div style="font-size: 14px; color: #94A3B8; font-weight: 700">Serviço e peças</div><div style="font-size: 15px; color: #E2E8F0; font-variant-numeric: tabular-nums">4 peças para a próxima visita</div></div>
+        <a href="P4Step3.dc.html" aria-label="Editar Serviço e peças" style="height: 48px; padding: 0 12px; display: flex; align-items: center; color: #6EE7B7; font-weight: 700; font-size: 15px">Editar</a>
+      </div><div style="display: flex; align-items: center; gap: 8px; min-height: 60px; ">
+        <div style="flex: 1; min-width: 0; padding: 8px 0"><div style="font-size: 14px; color: #94A3B8; font-weight: 700">Deslocamento e horas</div><div style="font-size: 15px; color: #E2E8F0; font-variant-numeric: tabular-nums">64 km · 2h15 cobradas</div></div>
+        <a href="P4Step4.dc.html" aria-label="Editar Deslocamento e horas" style="height: 48px; padding: 0 12px; display: flex; align-items: center; color: #6EE7B7; font-weight: 700; font-size: 15px">Editar</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <h2 style="margin: 0; font-size: 14px; font-weight: 700; color: #94A3B8">Assinaturas</h2>
+    <div style="display: flex; background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden">
+      <span style="width: 3px; flex: none; margin: 12px 0 12px 12px; border-radius: 3px; background: #10B981"></span>
+      <div style="flex: 1; padding: 10px 4px 10px 14px; display: flex; align-items: center; gap: 10px">
+        <div style="flex: 1; min-width: 0"><div style="font-weight: 700">Francisco Alves</div><div style="font-size: 14px; color: #94A3B8">Técnico responsável</div></div>
+        <svg role="img" aria-label="Assinatura de Francisco Alves" width="76" height="26" viewBox="0 0 128 40" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 30 C 14 8, 22 8, 20 26 S 30 40, 38 20 S 52 6, 50 24 C 49 34, 60 34, 66 22 S 80 10, 84 26 C 86 34, 96 30, 104 18 S 118 14, 122 28"></path></svg>
+        <a href="P4Sign.dc.html" style="height: 48px; padding: 0 10px; display: flex; align-items: center; color: #6EE7B7; font-weight: 700; font-size: 15px">Refazer</a>
+      </div>
+    </div>
+    <div style="display: flex; background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden">
+      <span style="width: 3px; flex: none; margin: 12px 0 12px 12px; border-radius: 3px; background: #10B981"></span>
+      <div style="flex: 1; padding: 10px 4px 10px 14px; display: flex; align-items: center; gap: 10px">
+        <div style="flex: 1; min-width: 0"><div style="font-weight: 700">Davi Sousa</div><div style="font-size: 14px; color: #94A3B8">Ajudante (opcional)</div></div>
+        <svg role="img" aria-label="Assinatura de Davi Sousa" width="76" height="26" viewBox="0 0 128 40" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 26 C 10 10, 26 8, 24 24 C 22 36, 10 34, 14 22 M 30 28 C 36 14, 44 14, 46 28 S 58 36, 62 20 C 66 10, 76 12, 74 26 S 92 34, 100 16 L 118 22"></path></svg>
+        <a href="P4Sign.dc.html" style="height: 48px; padding: 0 10px; display: flex; align-items: center; color: #6EE7B7; font-weight: 700; font-size: 15px">Refazer</a>
+      </div>
+    </div>
+    <div style="display: flex; background: linear-gradient(180deg, #222944 0%, #1E2438 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); border-radius: 14px; overflow: hidden">
+      <span style="width: 3px; flex: none; margin: 12px 0 12px 12px; border-radius: 3px; background: #3A4363"></span>
+      <div style="flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+        <div><div style="font-weight: 700">Wellington Barros</div><div style="font-size: 14px; color: #94A3B8">Responsável pela manutenção</div></div>
+        <a href="P4Sign.dc.html" style="height: 64px; border: 1px dashed #3A4363; border-radius: 12px; background: #171B2E; display: flex; align-items: center; justify-content: center; gap: 8px; color: #CBD5E1; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 20h9"></path><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"></path></svg>Toque para assinar</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px 18px; background: #131726; border-top: 1px solid #262D47; display: flex; flex-direction: column; gap: 8px">
+  <div style="font-size: 14px; color: #94A3B8; text-align: center">Falta a assinatura do cliente.</div>
+  <div style="display: flex; gap: 8px">
+    <a href="P4Step4.dc.html" style="height: 56px; padding: 0 20px; display: flex; align-items: center; color: #CBD5E1; font-weight: 700">Voltar</a>
+    <button disabled="{{ true }}" aria-disabled="true" style="flex: 1; height: 56px; border: 0; border-radius: 14px; background: #1E2438; color: #94A3B8; font-weight: 800; font-size: 16px; cursor: not-allowed">Finalizar OS</button>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
