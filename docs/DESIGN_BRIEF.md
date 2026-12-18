@@ -1,6 +1,6 @@
 # Design Brief — Triunfo OS (colar no Claude Design)
 
-> Copie tudo abaixo da linha e cole no Claude Design.
+> Fonte da verdade do visual. Para pedir telas novas ao Claude Design, cole tudo abaixo da linha.
 
 ---
 
@@ -12,41 +12,64 @@ Quem usa: um técnico que atende galpões e centros de distribuição consertand
 
 Condições reais de uso: galpão escuro ou sol forte na doca, mão suja ou de luva, pressa, sinal fraco. Logo:
 - alvos de toque com no mínimo **48 px** (botões principais 56 px);
-- texto base **17 px**, nada abaixo de 14 px;
+- texto base **16 px**, nada abaixo de 14 px;
 - contraste alto (texto principal ≥ 12:1 sobre o fundo);
 - uma decisão por vez; o botão principal sempre no alcance do polegar (rodapé fixo).
 
-## 2. Direção visual
+## 2. Direção visual — Proposta 4 "Console Slate" (escolhida em 17/12/2026)
 
-**UI do app: dark mode industrial sóbrio.** Ardósia/grafite, chapas de metal pintado, sinalização âmbar de pátio. Nada de neon, nada de gradiente, nada de glassmorphism. Cards bem destacados do fundo, informação espaçada.
+**UI do app: console de operação calmo.** Azul-ardósia escuro, cards sólidos sem caixa dentro de caixa, e uma **faixa colorida de 4 px na lateral** de cada card de máquina dizendo a situação dela. Verde-esmeralda é a cor de ação. Nada de neon, gradiente ou glassmorphism. Referência viva: canvas "Triunfo OS" no Claude Design, artboards `P4Home` e `P4Diag`.
 
 ### Tokens — UI (dark)
 | Token | Hex | Uso |
 |---|---|---|
-| `bg` | `#1A1F26` | Fundo das telas (ardósia) |
-| `surface` | `#242B34` | Barras, campos de formulário |
-| `surface-raised` | `#2F3742` | Cards, folhas (sheets), modais |
-| `line` | `#45505D` | Bordas 1 px, divisores |
-| `text` | `#EEE8DC` | Texto principal (giz quente, nunca branco puro) |
-| `text-muted` | `#A9B2BC` | Rótulos, metadados |
-| `amber` | `#F2A93B` | Acento: botão principal, etapa ativa, Nº da OS, foco |
-| `amber-ink` | `#1A1F26` | Texto sobre âmbar |
-| `stop` | `#F5827A` | Equipamento parado, erros |
-| `go` | `#57B98A` | Operando / disponível / finalizada |
-| `info` | `#7FA7D9` | Rascunho, avisos neutros |
+| `bg` | `#131726` | Fundo das telas, rodapé fixo |
+| `surface-sunken` | `#171B2E` | Campos de texto, trilho dos segmentados Sim/Não |
+| `surface` | `#1E2438` | Cards, botões não selecionados, barra inferior |
+| `surface-active` | `#2B3352` | Opção selecionada em controle segmentado |
+| `line` | `#262D47` | Bordas 1 px, divisores, etapas não feitas |
+| `rail-idle` | `#3A4363` | Faixa lateral de pergunta ainda sem resposta |
+| `text` | `#E2E8F0` | Texto principal (nunca branco puro) |
+| `text-strong` | `#F8FAFC` | Texto sobre `surface-active`, hover |
+| `text-soft` | `#CBD5E1` | Texto secundário de leitura (série, horímetro) |
+| `text-muted` | `#94A3B8` | Rótulos de seção, metadados |
+| `accent` | `#10B981` | Botão principal, etapa feita, foco, aba ativa |
+| `accent-ink` | `#052E22` | Texto sobre `accent` |
+| `accent-soft` | `#6EE7B7` | Texto verde sobre fundo escuro (links, chip "Disponível") |
 
-Regras: âmbar é **pontual** (1 elemento de destaque por tela + estados de foco). Status nunca só por cor: sempre com texto ou ícone junto. Raio 12 px em cards, 10 px em campos e botões, 999 px só em chips. Sem sombras difusas; elevação = mudança de tom (`bg` → `surface` → `surface-raised`) + borda `line`.
+**Cores de situação** (faixa lateral + chip com fundo 12% da cor):
+| Situação | Faixa | Texto do chip | Fundo do chip |
+|---|---|---|---|
+| Parada | `#EF4444` | `#FCA5A5` | `rgba(239,68,68,.12)` |
+| Preventiva / peças pendentes | `#F59E0B` | `#FCD34D` | `rgba(245,158,11,.12)` |
+| Disponível / finalizada | `#10B981` | `#6EE7B7` | `rgba(16,185,129,.12)` |
+| Rascunho / aviso neutro | `#60A5FA` | `#BFDBFE` | `rgba(96,165,250,.12)` |
+
+Regras:
+- Verde é **ação**; vermelho/âmbar/verde nas faixas são **situação**. Um só botão verde cheio por tela.
+- Status nunca só por cor: a faixa sempre vem com chip de texto.
+- A faixa do card da máquina muda ao vivo com as respostas do diagnóstico (parado → vermelho; precisa preventiva → âmbar; senão verde).
+- Raio: 12 px em cards, campos e botões de opção; 14 px no botão principal; 6 px em chips; 2 px nas barras de progresso.
+- Sem sombras; elevação = mudança de tom (`bg` → `surface` → `surface-active`).
+- Espaço entre seções 20 px; margem lateral 16 px.
 
 ### Tipografia
-- **Barlow** (texto, rótulos, botões) — sans de sinalização industrial, ótima leitura em tela pequena. Pesos 400/500/600.
-- **Barlow Condensed** (Nº da OS, títulos de tela, números grandes: horas, km, horímetro) — pesos 600/700, algarismos tabulares.
-- Escala: 14 / 17 / 20 / 24 / 32 / 44. Rótulos em caixa normal (sentence case), sem caixa-alta decorativa.
+- **Manrope** em tudo, pesos 400/600/700/800. Números com `font-variant-numeric: tabular-nums`.
+- Escala no app real (sobe um pouco em relação ao mockup, pensando em galpão e luva): 14 rótulos · 16 texto base · 17 títulos de card · 20 título de tela · 28 saudação · 32 números grandes. Nada abaixo de 14 px.
+- Rótulos de seção em `text-muted` 700, sentence case, sem caixa-alta.
 
 ### O elemento memorável
-O **Nº da OS** é o herói, como o número em vermelho impresso no talão de papel: `Nº 0207` em Barlow Condensed 700, 44 px, âmbar, no topo do formulário e de cada OS. Todo o resto fica quieto e disciplinado.
+A **faixa de situação**. Em qualquer lista (Início, Radar, Frota do cliente), o técnico bate o olho na lateral e sabe o que está parado. No Início, a barra "Frota dos clientes" resume tudo: segmentos vermelho/âmbar/verde proporcionais + contagem embaixo.
+
+### Componentes-chave
+- **Progresso da Nova OS:** 5 barrinhas de 4 px (feitas em `accent`, resto em `line`) + "Etapa 2 de 5 · Diagnóstico".
+- **Sim/Não:** controle segmentado (trilho `surface-sunken`, botões 56×40, mínimo 48 de altura no app real). "Sim" em "Equipamento parado?" acende vermelho. Pergunta sem resposta mostra "Responda para finalizar".
+- **Tipo de atendimento:** 4 botões com ícone em linha (Preventiva, Corretiva, Inspeção, Garantia); selecionado com borda `accent` e fundo 12%.
+- **Rodapé fixo:** "Voltar" em texto + "Salvar e continuar" verde cheio, separados do conteúdo por borda `line`.
+- **Barra inferior:** Início · OS · Radar · Clientes + botão "+ Nova OS" verde à direita.
 
 ### Ícones
-Lucide, traço 2 px, 24 px. Ex.: `ClipboardList` (OS), `Forklift` (máquina), `Building2` (cliente), `Radar` (radar), `PenLine` (assinatura), `FileDown` (PDF), `Share2` (compartilhar), `Clock` (horas), `Route` (km).
+Lucide, traço 2 px, 20–24 px. Ex.: `House` (início), `Clipboard` (OS), `Gauge` (radar), `Smartphone`/`Building2` (clientes), `CalendarCheck` (preventiva), `Wrench` (corretiva), `Search` (inspeção), `ShieldCheck` (garantia), `PenLine` (assinatura), `FileDown` (PDF), `Share2` (compartilhar).
 
 ## 3. Navegação
 
@@ -56,10 +79,10 @@ Barra inferior fixa com 4 abas: **Início** · **OS** · **Radar** · **Clientes
 
 ### 4.1 Início (dashboard operacional)
 - Saudação curta + data (`Quarta, 17/12`).
-- Botão principal grande **Nova OS** (âmbar, largura total).
+- Barra **Frota dos clientes** (paradas / preventiva / disponíveis) e **Fila de atenção** com faixas de situação; **+ Nova OS** na barra inferior.
 - Card **Continuar preenchendo**: rascunhos (`Nº 0209 · Atacarejo Mucuripe CD · Etapa 3 de 5`).
 - Card **Radar**: `4 máquinas pedindo preventiva` · `3 com peças pendentes` → abre o Radar.
-- Card **Esta semana**: OS finalizadas, horas trabalhadas, km rodados (números em Barlow Condensed).
+- Card **Esta semana**: OS finalizadas, horas trabalhadas, km rodados (números grandes, tabulares).
 - Lista **Últimas OS** (3 itens).
 
 ### 4.2 Lista de OS
@@ -68,7 +91,7 @@ Barra inferior fixa com 4 abas: **Início** · **OS** · **Radar** · **Clientes
 - Estado vazio: "Nenhuma OS ainda. Toque em Nova OS para preencher a primeira."
 
 ### 4.3 Nova OS — formulário em 5 etapas (tela mais importante)
-Topo fixo: `Nº 0207` (com ícone de lápis: o número é editável), indicador de etapas `1 2 3 4 5` com a atual em âmbar, e "Salvo agora" discreto (rascunho automático). Rodapé fixo: **Voltar** (secundário) e **Próximo** (âmbar). Erro de validação aparece no campo, em `stop`, dizendo o que falta.
+Topo fixo: "← Nova OS 0207" (número editável pelo lápis), 5 barrinhas de progresso com as feitas em `accent`, e "Salvo agora" discreto (rascunho automático). Rodapé fixo: **Voltar** (secundário) e **Salvar e continuar** (`accent`). Erro de validação aparece no campo, em vermelho (`#FCA5A5`), dizendo o que falta.
 
 **Etapa 1 — Cliente e máquina**
 - Data do chamado (padrão hoje).
@@ -81,7 +104,7 @@ Topo fixo: `Nº 0207` (com ícone de lápis: o número é editável), indicador 
 - Tipo de atendimento: 4 botões grandes em grade 2×2: Preventiva · Corretiva · Inspeção · Garantia.
 - Descrição do problema (texto longo, com botão de ditado do teclado).
 - Três perguntas Sim/Não, cada uma como **dois botões grandes lado a lado** (não switch):
-  - Equipamento parado? (Sim fica em `stop`)
+  - Equipamento parado? (Sim acende vermelho)
   - Equipamento disponível?
   - Equipamento necessitando manutenção preventiva? (sem valor padrão; obrigatório)
 
@@ -92,7 +115,7 @@ Topo fixo: `Nº 0207` (com ícone de lápis: o número é editável), indicador 
   - Lista de peças em cards empilhados (não tabela, no celular): Quant. (stepper − / +), Descrição, Código/Número, Classificação em chips **Desgaste · Defeito · Mau uso**. Botão **+ Adicionar peça**; deslizar ou ícone de lixeira para remover.
 
 **Etapa 4 — Deslocamento, horas e observações**
-- Faixa fixa e destacada (borda âmbar, ícone de alerta): **COBRANÇA MÍNIMA 1 (UMA) HORA**.
+- Faixa fixa e destacada (faixa lateral âmbar, ícone de alerta): **COBRANÇA MÍNIMA 1 (UMA) HORA**.
 - Km ida / Km volta → **Km total** calculado ao lado.
 - Hora início / Hora término (seletor 24 h) → **Horas trabalhadas** (`2h15`) e **Horas cobradas** (mínimo 1h) calculadas.
 - Observações (texto longo).
@@ -109,7 +132,7 @@ Topo fixo: `Nº 0207` (com ícone de lápis: o número é editável), indicador 
 ### 4.4 Modal de assinatura (touch)
 - Tela cheia, sugere girar para paisagem (ícone de rotação).
 - Topo: nome e papel de quem assina (`Wellington Barros · Responsável pela manutenção`) e data/hora.
-- Área de assinatura em `surface-raised` com linha de base tracejada e traço em `text`; dica "Assine com o dedo".
+- Área de assinatura em `surface` com linha de base tracejada e traço em `text`; dica "Assine com o dedo".
 - Rodapé: **Limpar** e **Confirmar assinatura** (desabilitado se vazio).
 
 ### 4.5 Clientes e equipamentos
@@ -124,7 +147,7 @@ Topo fixo: `Nº 0207` (com ícone de lápis: o número é editável), indicador 
 
 ### 4.7 Preview do PDF A4 + compartilhar
 - Mostra a folha A4 em escala, sobre o fundo escuro do app (a folha como papel sobre a mesa), com zoom por pinça.
-- Rodapé: **Compartilhar no WhatsApp** (âmbar) e **Baixar PDF**.
+- Rodapé: **Compartilhar no WhatsApp** (`accent`) e **Baixar PDF**.
 - Depois de compartilhar: confirmação "OS 0207 compartilhada".
 
 ## 5. PDF A4 (tema de impressão, separado do app)
@@ -136,10 +159,10 @@ Fundo do papel sem preenchimento (o branco é o próprio papel), tinta econômic
 | `ink` | `#1C2026` | Texto |
 | `ink-muted` | `#4B5560` | Rótulos dos campos |
 | `rule` | `#8C96A1` | Linhas de grade 0,5 pt |
-| `section-fill` | `#F7EEDC` | Faixa leve no título de cada seção |
-| `accent-print` | `#B87916` | Nº da OS e filete à esquerda dos títulos de seção |
+| `section-fill` | `#E6F4EE` | Faixa leve no título de cada seção |
+| `accent-print` | `#047857` | Nº da OS e filete à esquerda dos títulos de seção |
 
-- Margens 12 mm; Barlow 9,5 pt no corpo, títulos de seção Barlow 600 10,5 pt; Nº da OS em Barlow Condensed 700 22 pt.
+- Margens 12 mm; Manrope 9,5 pt no corpo, títulos de seção Manrope 700 10,5 pt; Nº da OS em Manrope 800 22 pt.
 - **Cabeçalho:** logo/nome "Triunfo Manutenção Empilhadeira - ME." · Rua do Sol 02 - Planalto Ayrton Senna, Fortaleza - CE, CEP 60.766-540 · Fone (85) 99736.7373 · à direita "Relatório de Visita Técnica", **Nº 0207** e data.
 - **Blocos em ordem:** Cliente (empresa, endereço, contato) → Equipamento (modelo, ano, nº série, horímetro) → Tipo de atendimento (☒/☐ nas 4 opções) → Descrição do problema → Situação (☒ Sim ☐ Não para parado, disponível, necessita preventiva) → Serviços executados → Peças necessárias para próxima manutenção (motivo da troca + tabela Quant. | Descrição | Código/Número | Desgaste | Defeito | Mau uso, com ☒ na coluna certa) → faixa **COBRANÇA MÍNIMA 1 (UMA) HORA** → Observações → Deslocamento e horas (Km ida, Km volta, Km total, Hora início, Hora término, Horas trabalhadas, Horas cobradas) → Assinaturas.
 - **Assinaturas:** 3 colunas (Técnico responsável · Ajudante, só se houver · Responsável pela manutenção), imagem da assinatura sobre a linha, nome e papel embaixo.
@@ -195,7 +218,7 @@ Fundo do papel sem preenchimento (o branco é o próprio papel), tinta econômic
 - Rascunho salvo / salvando.
 - Campo obrigatório faltando ao tentar avançar.
 - Lista vazia (OS, clientes, radar: "Nenhuma máquina pedindo retorno agora").
-- Sem conexão: faixa discreta em `info` "Sem sinal. O rascunho está salvo no aparelho."
+- Sem conexão: faixa discreta azul (cor de "Rascunho / aviso neutro") "Sem sinal. O rascunho está salvo no aparelho."
 
 ## 8. Entregáveis do protótipo
 1. Início · 2. Lista de OS · 3. Nova OS (5 etapas, com a 0207 preenchida) · 4. Modal de assinatura · 5. Clientes → Cliente → Máquina · 6. Radar · 7. Preview do PDF A4 (página inteira, tema claro).
